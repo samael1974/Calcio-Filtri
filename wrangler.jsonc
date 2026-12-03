@@ -3,7 +3,7 @@
   "name": "calcio-filtri",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-03",
-  "workers_dev": false,
+  "workers_dev": true,
   "preview_urls": false,
   "assets": {
     "directory": "dist",
