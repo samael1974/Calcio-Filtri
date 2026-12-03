@@ -4,3 +4,12 @@ dist/
 .dev.vars*
 .env*
 *.local
+
+# Credenziali e dati Betfair personali
+config.json
+certs/
+*.key
+*.pem
+*.pfx
+quote_betfair*.csv
+__pycache__/

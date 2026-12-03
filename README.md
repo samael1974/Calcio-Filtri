@@ -32,6 +32,23 @@ Il modello in **Dati → Modello CSV** si apre in Excel o Calc. Accetta CSV UTF-
 - L’anteprima mostra quante righe sono valide e segnala eventuali errori prima di confermare. Reimportando lo stesso incontro, identificato da data o orario, paese, campionato e squadre, aggiorni la sua riga. Mantieni gli stessi identificatori per aggiungere il risultato a una partita esistente.
 - L’importatore riconosce i principali CSV [Football-Data.co.uk](https://football-data.co.uk/data), espone le medie pre-chiusura quando presenti per 1X2 e Under/Over, e importa il risultato e la data. Vengono lette le colonne `AvgH`, `AvgD`, `AvgA`, `Avg<2.5`, `Avg>2.5`. Il campo ora di questo formato viene ignorato. Usa il modello principale per aggiungere orario e mercati mancanti. Rispetta le condizioni della fonte per l’uso privato.
 
+## Importazione personale da Betfair Exchange Italia
+
+L’importatore Python gira sul tuo PC e genera un CSV di quote **pre-partita**. Legge il migliore prezzo `Best Back` disponibile per 1X2, 12, Gol/No Gol e Under/Over 2,5. Le quote assenti rimangono vuote. Il CSV comprende le sole quote rilevate durante la raccolta, con orario in UTC. Le quote segnalate come ritardate da Betfair vengono etichettate. I nomi e la copertura dipendono dai mercati disponibili sul tuo account.
+
+Usa il tuo `config.json` locale e i certificati già associati al tuo account Betfair. La voce `certs` indica una cartella con un certificato `.crt` e la chiave `.key` corrispondente. Se il percorso è relativo, viene letto a partire dalla cartella che contiene `config.json`. Conserva credenziali, certificati e CSV personali sul PC, fuori dalla cartella pubblicata.
+
+Da PowerShell, nella cartella del progetto:
+
+```powershell
+py -m pip install betfairlightweight
+py .\tools\importa_betfair.py --config "D:\Betfair\config.json" --giorni 3 --csv "$env:USERPROFILE\Downloads\quote_betfair.csv"
+```
+
+Sostituisci `D:\Betfair\config.json` con il percorso effettivo del tuo file. Da **Dati → Scegli CSV** seleziona il file generato e conferma l’importazione. Le quote importate vengono salvate nell’archivio del browser con cui hai aperto l’app. Lo storico dell’app continua a richiedere risultati verificati con un CSV appropriato.
+
+La connessione è di sola lettura. Betfair distingue tra chiavi per test con dati ritardati, chiavi live e licenze di pubblicazione. Questa integrazione riguarda il tuo uso personale. [Accesso API con certificato](https://betfair-developer-docs.atlassian.net/wiki/spaces/1smk3cen4v3lu3yomq5qye0ni/pages/2687915/Non-Interactive+bot+login) · [Licenze Betfair](https://support.developer.betfair.com/hc/en-us/articles/360002464152-Which-API-Licence-Do-I-Require)
+
 ## Repository privata su GitHub
 
 Da questa cartella, con GitHub CLI installata:
